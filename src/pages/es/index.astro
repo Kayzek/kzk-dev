@@ -1,0 +1,242 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import { ArrowRight, Layers, Terminal, Database, Network } from "lucide-react";
+---
+
+<Layout
+    title="kzk | Desarrollo Web & Soluciones Digitales"
+    description="Transformamos ideas en experiencias web de alto impacto."
+    image="/images/og-home.jpg"
+>
+    <Header />
+
+    <main class="pt-32 pb-16 px-6 max-w-7xl mx-auto">
+        <!-- Hero Section -->
+        <section
+            class="flex flex-col items-center text-center mt-20 mb-32 relative"
+        >
+            <div
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-panel border-lavender/30 text-lavender text-sm font-medium mb-8"
+            >
+                <span class="relative flex h-2 w-2">
+                    <span
+                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"
+                    ></span>
+                    <span
+                        class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"
+                    ></span>
+                </span>
+                Disponible para nuevos proyectos
+            </div>
+
+            <h1
+                class="text-5xl md:text-7xl font-bold tracking-tight mb-8 text-white"
+            >
+                Sistemas <span
+                    class="bg-gradient-to-r from-lavender to-emerald bg-clip-text text-transparent"
+                    >escalables.</span
+                ><br />
+                Soluciones <span class="text-white">profesionales.</span>
+            </h1>
+
+            <p
+                class="text-xl text-slate-400 max-w-2xl mb-12 font-medium leading-relaxed"
+            >
+                Diseño e implemento soluciones de software robustas, optimizando
+                procesos críticos y desplegando sistemas de alta complejidad.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 mb-20">
+                <a
+                    href="/es/contact"
+                    class="px-8 py-4 bg-white text-zinc-950 rounded-full font-bold hover:bg-lavender transition-colors flex items-center justify-center gap-2 group"
+                >
+                    Empezar proyecto
+                    <ArrowRight
+                        className="group-hover:translate-x-1 transition-transform"
+                        size={18}
+                    />
+                </a>
+                <a
+                    href="/es/about"
+                    class="px-8 py-4 glass-panel rounded-full font-medium hover:bg-white/5 transition-colors flex items-center justify-center"
+                >
+                    Ver portafolio
+                </a>
+            </div>
+
+            <!-- Tech Stack Carousel -->
+            <div
+                class="w-full max-w-5xl overflow-hidden relative py-10 group/carousel"
+            >
+                <!-- Fade Masks - Updated to use solid BG for perfect blending -->
+                <div
+                    class="absolute inset-y-0 left-0 w-40 bg-gradient-to-r from-[#030712] via-[#030712] to-transparent z-10 pointer-events-none"
+                >
+                </div>
+                <div
+                    class="absolute inset-y-0 right-0 w-40 bg-gradient-to-l from-[#030712] via-[#030712] to-transparent z-10 pointer-events-none"
+                >
+                </div>
+
+                <div
+                    class="flex animate-scroll whitespace-nowrap gap-16 items-center hover:[animation-play-state:paused] transition-all duration-500"
+                >
+                    {
+                        [1, 2, 3].map(() => (
+                            <div class="flex gap-16 items-center shrink-0">
+                                <i class="devicon-fastapi-plain text-5xl text-slate-500 hover:text-lavender hover:scale-125 transition-all duration-300 cursor-default" />
+                                <i class="devicon-spring-original text-5xl text-slate-500 hover:text-emerald hover:scale-125 transition-all duration-300 cursor-default" />
+                                <i class="devicon-dot-net-plain-wordmark text-5xl text-slate-500 hover:text-purple-400 hover:scale-125 transition-all duration-300 cursor-default" />
+                                <i class="devicon-react-original text-5xl text-slate-500 hover:text-cyan-400 hover:scale-125 transition-all duration-300 cursor-default" />
+                                <i class="devicon-angularjs-plain text-5xl text-slate-500 hover:text-red-500 hover:scale-125 transition-all duration-300 cursor-default" />
+                                <i class="devicon-nodejs-plain text-5xl text-slate-500 hover:text-green-500 hover:scale-125 transition-all duration-300 cursor-default" />
+                                <i class="devicon-postgresql-plain text-5xl text-slate-500 hover:text-blue-400 hover:scale-125 transition-all duration-300 cursor-default" />
+                                <i class="devicon-microsoftsqlserver-plain text-5xl text-slate-500 hover:text-red-400 hover:scale-125 transition-all duration-300 cursor-default" />
+                                <i class="devicon-linux-plain text-5xl text-slate-500 hover:text-white hover:scale-125 transition-all duration-300 cursor-default" />
+                                <i class="devicon-python-plain text-5xl text-slate-500 hover:text-yellow-400 hover:scale-125 transition-all duration-300 cursor-default" />
+                                <i class="devicon-java-plain text-5xl text-slate-500 hover:text-orange-400 hover:scale-125 transition-all duration-300 cursor-default" />
+                                <i class="devicon-odoo-plain text-5xl text-slate-500 hover:text-purple-500 hover:scale-125 transition-all duration-300 cursor-default" />
+                            </div>
+                        ))
+                    }
+                </div>
+            </div>
+        </section>
+
+        <style>
+            @keyframes scroll {
+                0% {
+                    transform: translateX(0);
+                }
+                100% {
+                    transform: translateX(-50%);
+                }
+            }
+            .animate-scroll {
+                display: flex;
+                width: max-content;
+                animation: scroll 30s linear infinite;
+            }
+        </style>
+
+        <!-- Bento Grid Services -->
+        <section id="services" class="mb-32 scroll-mt-32">
+            <h2 class="text-3xl font-bold mb-12 text-center text-white">
+                Especialidades
+            </h2>
+
+            <div
+                class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[300px]"
+            >
+                <!-- Large Card -->
+                <div
+                    class="md:col-span-2 glass-panel p-8 rounded-[2rem] flex flex-col justify-between group overflow-hidden relative border border-white/5 hover:border-lavender/30 transition-all duration-500 hover:shadow-2xl hover:shadow-lavender/5"
+                >
+                    <div>
+                        <Layers className="text-lavender mb-6" size={40} />
+                        <h3 class="text-2xl font-bold mb-3 text-white">
+                            Sistemas Escalables
+                        </h3>
+                        <p class="text-slate-400">
+                            Desarrollo de soluciones simples o corporativas
+                            robustas, escalables y seguras utilizando
+                            tecnologías de alto rendimiento.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Square Card 1 -->
+                <div
+                    class="glass-panel p-8 rounded-[2rem] flex flex-col justify-between group overflow-hidden relative border border-white/5 hover:border-emerald/30 transition-all duration-500 hover:shadow-2xl hover:shadow-emerald/5"
+                >
+                    <div class="relative z-10">
+                        <Terminal
+                            className="text-emerald mb-4 group-hover:scale-110 transition-transform duration-500"
+                            size={32}
+                        />
+                        <h3 class="text-xl font-bold mb-2 text-white">
+                            Implementación Odoo ERP
+                        </h3>
+                        <p class="text-slate-400 text-sm">
+                            Desarrollo, personalización, despliegue y
+                            capacitación integral para optimizar procesos de
+                            negocio.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Square Card 2 -->
+                <div
+                    class="glass-panel p-8 rounded-[2rem] flex flex-col justify-between group overflow-hidden relative border border-white/5 hover:border-slate-400/30 transition-all duration-500 hover:shadow-2xl"
+                >
+                    <div class="relative z-10">
+                        <Database
+                            className="text-slate-300 mb-4 group-hover:scale-110 transition-transform duration-500"
+                            size={32}
+                        />
+                        <h3 class="text-xl font-bold mb-2 text-white">
+                            Desarrollo de API's
+                        </h3>
+                        <p class="text-slate-400 text-sm">
+                            Desarrollo de API's RESTful robustas, escalables y
+                            seguras para conectar sistemas y aplicaciones.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Rectangular Card -->
+                <div
+                    class="md:col-span-2 glass-panel p-8 rounded-[2rem] flex flex-col md:flex-row items-center gap-8 group overflow-hidden relative border border-white/5 hover:border-lavender/30 transition-all duration-500 hover:shadow-2xl"
+                >
+                    <div class="flex-1 relative z-10">
+                        <Network
+                            className="text-lavender mb-4 group-hover:rotate-12 transition-transform duration-500"
+                            size={32}
+                        />
+                        <h3 class="text-2xl font-bold mb-2 text-white">
+                            CI/CD & DevOps
+                        </h3>
+                        <p class="text-slate-400">
+                            Implementación de pipelines CI/CD, automatización de
+                            procesos y administración de servidores críticos en
+                            entornos Linux para una continuidad total.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section id="contacto" class="mb-32 scroll-mt-32">
+            <div
+                class="glass-panel p-12 md:p-20 rounded-[3rem] relative overflow-hidden border border-white/10 text-center group"
+            >
+                <h2
+                    class="text-4xl md:text-6xl font-bold text-white mb-8 tracking-tight"
+                >
+                    ¿Listo para elevar tu <br />
+                    <span
+                        class="bg-gradient-to-r from-lavender to-emerald bg-clip-text text-transparent"
+                        >infraestructura digital?</span
+                    >
+                </h2>
+                <p class="text-xl text-slate-400 max-w-2xl mx-auto mb-12">
+                    Hablemos sobre cómo puedo ayudarte a implementar soluciones
+                    de software para tu negocio.
+                </p>
+                <a
+                    href="/es/contact"
+                    class="inline-flex items-center gap-3 px-10 py-5 bg-white text-zinc-950 rounded-full font-bold text-lg hover:bg-lavender transition-all duration-300 hover:scale-105 active:scale-95 shadow-xl shadow-white/10"
+                >
+                    Contáctame ahora
+                    <ArrowRight size={22} />
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <Footer />
+</Layout>

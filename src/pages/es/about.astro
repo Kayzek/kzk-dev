@@ -1,0 +1,303 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import { Download, ExternalLink, Briefcase, GraduationCap, Languages, Terminal, Database, Layers } from "lucide-react";
+import Github from "../../components/icons/Github.astro";
+import { getCollection, render, type CollectionEntry } from "astro:content";
+
+const lang = Astro.currentLocale || "es";
+const projects = await getCollection("projects", ({ id }) =>
+    id.startsWith(`${lang}/projects/`)
+);
+const experience = await getCollection("experience", ({ id }) =>
+    id.startsWith(`${lang}/experience/`)
+);
+
+const sortedExperience = experience.sort(
+    (a: CollectionEntry<"experience">, b: CollectionEntry<"experience">) =>
+        a.data.order - b.data.order
+);
+
+const renderedExperience = await Promise.all(
+    sortedExperience.map(async (item: CollectionEntry<"experience">) => {
+        const { Content } = await render(item);
+        return { ...item, Content };
+    })
+);
+
+const education = [
+    {
+        title: "Ingeniería en Computación",
+        institution: "Universidad Nacional de Ingeniería (UNI)",
+        period: "2017 – 2022"
+    },
+    {
+        title: "Técnico en Inglés Comunicativo",
+        institution: "Centro Tecnológico de Idiomas",
+        period: "2014 – 2017"
+    }
+];
+
+const languages = [
+    { name: "Español", level: "Nativo" },
+    { name: "Inglés", level: "Técnico / Comunicativo (C2)" }
+];
+
+const skills = [
+    {
+        category: "Desarrollo",
+        items: [
+            { name: "FastAPI", icon: "devicon-fastapi-plain" },
+            { name: "Spring Boot", icon: "devicon-spring-original" },
+            { name: "ASP.NET", icon: "devicon-dot-net-plain-wordmark" },
+            { name: "React", icon: "devicon-react-original" },
+            { name: "Angular", icon: "devicon-angularjs-plain" },
+            { name: "NodeJS", icon: "devicon-nodejs-plain" },
+            { name: "Bash/Zsh", icon: "devicon-bash-plain" }
+        ],
+        icon: Terminal
+    },
+    {
+        category: "Sistemas y Datos",
+        items: [
+            { name: "PostgreSQL", icon: "devicon-postgresql-plain" },
+            { name: "MSSQLServer", icon: "devicon-microsoftsqlserver-plain" },
+            { name: "Admin. de Redes", icon: "" },
+            { name: "Unix/Linux", icon: "devicon-linux-plain" }
+        ],
+        icon: Database
+    },
+    {
+        category: "Metodologías",
+        items: [
+            { name: "Lean SD", icon: "" },
+            { name: "XP", icon: "" },
+            { name: "Scrum", icon: "" },
+            { name: "Kanban", icon: "devicon-trello-plain" }
+        ],
+        icon: Layers
+    }
+];
+---
+
+<Layout
+    title="Portafolio | kzk"
+    description="Experiencia técnica, proyectos y currículum."
+    image="/images/og-about.jpg"
+>
+    <Header />
+
+    <main class="pt-32 pb-16 px-6 max-w-6xl mx-auto">
+        <!-- Hero Section -->
+        <div class="flex flex-col items-center gap-12 mb-20 mt-10">
+            <div class="relative group mx-auto">
+
+                <div class="relative w-48 h-48 md:w-64 md:h-64 rounded-3xl overflow-hidden glass-panel p-1 border-white/20 shadow-2xl">
+                    <img
+                        src="/images/me.png"
+                        alt="Carlos - kzk"
+                        class="w-full h-full object-cover rounded-2xl transition-all duration-700 scale-110 group-hover:scale-100"
+                    />
+                </div>
+            </div>
+
+            <div class="flex-1 text-center w-full max-w-4xl mx-auto flex flex-col items-center">
+                <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-4 text-white">
+                    Sobre Mí
+                </h1>
+
+                <h2 class="text-3xl md:text-4xl font-semibold text-emerald mb-8">
+                    Carlos Calero Llanes
+                </h2>
+                <p class="text-xl md:text-2xl text-slate-400 max-w-3xl mb-8 leading-relaxed">
+                    <span class="text-lavender font-bold">Ingeniero en Computación</span> | 
+                    <span class="text-white font-semibold">Tech Lead</span> | 
+                    <span class="text-emerald font-semibold">Desarrollador de Software</span>
+                </p>
+
+                <!-- Professional Profile Card -->
+                <div class="glass-panel p-8 rounded-2xl border-white/5 mb-10 text-slate-300 text-base md:text-lg leading-relaxed shadow-xl relative overflow-hidden w-full text-center">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-lavender to-emerald"></div>
+                    Ingeniero en Computación con trayectoria liderando la implementación y optimización de sistemas críticos. Experto en el ciclo de vida de desarrollo (SDLC) utilizando Clean Architecture, SOLID y metodologías ágiles (Lean/XP). Especialista en desarrollo web y de escritorio, gestión de ERPs de alta complejidad y administración avanzada de entornos Unix/Redes.
+                </div>
+
+                <form id="cv-form" class="glass-panel p-3 md:p-4 rounded-full flex items-center w-full max-w-lg shadow-2xl border-white/10 hover:border-lavender/30 transition-colors mx-auto">
+                    <input type="email" name="email" placeholder="tu@email.com" required class="bg-transparent border-none outline-none px-6 py-2 text-base text-white placeholder:text-slate-500 flex-1 w-full" />
+                    <button type="submit" class="bg-lavender text-zinc-950 px-8 py-3 rounded-full text-base font-bold flex items-center gap-2 hover:bg-white transition-all active:scale-95 whitespace-nowrap">
+                        <Download size={18} /> Descargar CV
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Technical Expertise Grid -->
+        <section class="mb-32">
+            <h2 class="text-2xl font-bold mb-10 flex items-center gap-3 text-white justify-center">
+                <Terminal className="text-emerald" /> Expertise Técnico
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {skills.map(skill => {
+                    const Icon = skill.icon;
+                    return (
+                        <div class="glass-panel p-6 rounded-3xl border-white/5 hover:border-lavender/30 transition-all hover:-translate-y-1 group">
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-slate-300 group-hover:text-lavender group-hover:bg-lavender/10 transition-colors">
+                                    <Icon size={20} />
+                                </div>
+                                <h3 class="font-bold text-white text-lg">{skill.category}</h3>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                {skill.items.map(item => (
+                                    <span class="px-4 py-2 text-sm font-semibold text-slate-300 bg-white/5 rounded-full border border-white/5 group-hover:border-white/10 flex items-center gap-2">
+                                        {item.icon && <i class={`${item.icon} text-lg`}></i>}
+                                        {item.name}
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
+                    );
+                })}
+            </div>
+        </section>
+
+        <!-- Horizontal Timeline -->
+        <section class="mb-32">
+            <h2 class="text-2xl font-bold mb-16 flex items-center gap-3 text-white justify-center">
+                <Briefcase className="text-lavender" /> Mi Trayectoria Profesional
+            </h2>
+
+            <!-- Desktop Timeline -->
+            <div class="hidden lg:block relative pt-12">
+                <div class="absolute top-[3.75rem] left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+                
+                <div class="grid grid-cols-3 gap-8">
+                    {renderedExperience.map(({ data, Content }, index) => (
+                        <div class="relative pt-10 text-center flex flex-col items-center">
+                            <!-- Circle node -->
+                            <div class={`absolute top-0 w-6 h-6 rounded-full border-4 border-[#030712] translate-y-[-50%] z-10 ${data.order === 1 ? 'bg-emerald shadow-[0_0_15px_rgba(16,185,129,0.5)]' : 'bg-white/40'}`}></div>
+                            
+                            <div class="glass-panel p-6 rounded-3xl border-white/5 hover:border-lavender/30 transition-all duration-300 w-full hover:-translate-y-2 group">
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-lavender/60 mb-2 block">{data.period}</span>
+                                <h3 class="text-lg font-bold text-white mb-2 leading-tight group-hover:text-lavender transition-colors">{data.role}</h3>
+                                <p class="text-slate-500 text-xs font-medium mb-4">{data.company}</p>
+                                <div class="text-slate-400 text-xs text-left prose prose-invert prose-sm">
+                                    <Content />
+                                </div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+            <!-- Mobile Timeline (Stacked) -->
+            <div class="lg:hidden space-y-8">
+                {renderedExperience.map(({ data, Content }) => (
+                    <div class="glass-panel p-6 rounded-3xl border-white/10 hover:border-lavender/30 transition-all flex flex-col gap-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-bold text-lavender uppercase tracking-widest">{data.period}</span>
+                            <div class={`w-2 h-2 rounded-full ${data.order === 1 ? 'bg-emerald shadow-[0_0_8px_emerald]' : 'bg-white/20'}`}></div>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-lg">{data.role}</h3>
+                            <p class="text-slate-500 text-xs">{data.company}</p>
+                        </div>
+                        <div class="text-slate-400 text-sm prose prose-invert prose-sm">
+                            <Content />
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </section>
+
+        <!-- Education & Skills Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-32">
+            <section>
+                <h2 class="text-2xl font-bold mb-8 flex items-center gap-3 text-white">
+                    <GraduationCap className="text-lavender" /> Formación Académica
+                </h2>
+                <div class="space-y-6">
+                    {education.map(item => (
+                        <div class="glass-panel p-6 rounded-2xl border-white/5 flex gap-5 items-start">
+                            <div class="w-10 h-10 rounded-xl bg-lavender/10 flex items-center justify-center shrink-0">
+                                <GraduationCap size={20} className="text-lavender" />
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white mb-1 leading-tight">{item.title}</h3>
+                                <p class="text-slate-400 text-xs mb-2">{item.institution}</p>
+                                <span class="text-[10px] font-bold text-lavender/80 uppercase tracking-tighter">{item.period}</span>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold mb-8 flex items-center gap-3 text-white">
+                    <Languages className="text-emerald" /> Idiomas & Dominio
+                </h2>
+                <div class="grid grid-cols-1 gap-4">
+                    {languages.map(lang => (
+                        <div class="glass-panel p-6 rounded-2xl border-white/5 flex flex-col gap-4">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-white">{lang.name}</span>
+                                <span class="text-xs text-lavender font-semibold">{lang.level}</span>
+                            </div>
+                            <div class="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+                                <div class={`h-full rounded-full transition-all duration-1000 ${lang.name === 'Español' ? 'w-full bg-emerald shadow-[0_0_10px_emerald/40]' : 'w-full bg-lavender'}`}></div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </section>
+        </div>
+
+        <!-- Featured Projects -->
+        <section>
+            <h2 class="text-2xl font-bold mb-12 text-white flex items-center gap-3">
+               Proyectos Destacados
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {projects.map((project) => (
+                    <div class="glass-panel group rounded-3xl overflow-hidden flex flex-col border border-white/5 hover:border-lavender/30 transition-all hover:scale-[1.02]">
+                        <div class="h-40 bg-slate-800 relative overflow-hidden">
+                            <div class="absolute inset-0 bg-cover bg-center opacity-50 group-hover:scale-110 transition-transform duration-500" style={`background-image: url('${project.data.image}')`} />
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent" />
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            <h3 class="text-sm font-bold mb-2 text-white truncate">{project.data.title}</h3>
+                            <p class="text-slate-400 text-[11px] mb-4 flex-1 line-clamp-3">{project.data.description}</p>
+                            <div class="flex items-center gap-3 mt-auto pt-2 border-t border-white/5">
+                                {project.data.links?.demo && (
+                                    <a href={project.data.links.demo} class="p-2 glass-panel rounded-lg hover:bg-white/10 transition-colors" aria-label="Demo">
+                                        <ExternalLink size={14} className="text-slate-300" />
+                                    </a>
+                                )}
+                                {project.data.links?.repo && (
+                                    <a href={project.data.links.repo} class="p-2 glass-panel rounded-lg hover:bg-white/10 transition-colors" aria-label="Github Repo">
+                                        <Github size={14} className="text-slate-300" />
+                                    </a>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </section>
+    </main>
+
+    <Footer />
+
+    <script>
+        import { actions } from "astro:actions";
+        const form = document.getElementById("cv-form") as HTMLFormElement;
+        form?.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const formData = new FormData(form);
+            const email = formData.get("email")?.toString() || "";
+            const { data, error } = await actions.sendCV({ email });
+            if (error) { alert("Error: " + error.message); } 
+            else { alert(data?.message || "¡CV Enviado!"); form.reset(); }
+        });
+    </script>
+</Layout>

@@ -1,0 +1,158 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import { Send, Mail, User, MessageSquare } from "lucide-react";
+---
+
+<Layout
+    title="Contacto | kzk"
+    description="Hablemos sobre tu próximo proyecto de software."
+>
+    <Header />
+
+    <main class="pt-32 pb-16 px-6 max-w-4xl mx-auto">
+        <div class="text-center mb-16">
+            <h1 class="text-5xl md:text-6xl font-bold text-white mb-6">
+                Hablemos.
+            </h1>
+            <p class="text-xl text-slate-400">
+                ¿Tienes un proyecto en mente o necesitas consultoría técnica?
+                Escríbeme y diseñemos algo excepcional.
+            </p>
+        </div>
+
+        <div
+            class="glass-panel p-8 md:p-12 rounded-[2.5rem] border border-white/10 relative overflow-hidden"
+        >
+            <form class="space-y-6 relative z-10">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label
+                            class="text-sm font-medium text-slate-400 ml-4 flex items-center gap-2"
+                        >
+                            <User size={14} /> Nombre
+                        </label>
+                        <input
+                            type="text"
+                            placeholder="Tu nombre"
+                            class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white outline-none focus:border-lavender/50 focus:bg-white/10 transition-all font-medium"
+                            required
+                        />
+                    </div>
+                    <div class="space-y-2">
+                        <label
+                            class="text-sm font-medium text-slate-400 ml-4 flex items-center gap-2"
+                        >
+                            <Mail size={14} /> Email
+                        </label>
+                        <input
+                            type="email"
+                            placeholder="tu@email.com"
+                            class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white outline-none focus:border-lavender/50 focus:bg-white/10 transition-all font-medium"
+                            required
+                        />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label
+                            class="text-sm font-medium text-slate-400 ml-4 flex items-center gap-2"
+                        >
+                            Empresa / Organización
+                        </label>
+                        <input
+                            type="text"
+                            placeholder="Nombre de tu empresa"
+                            class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white outline-none focus:border-lavender/50 focus:bg-white/10 transition-all font-medium"
+                        />
+                    </div>
+                    <div class="space-y-2">
+                        <label
+                            class="text-sm font-medium text-slate-400 ml-4 flex items-center gap-2"
+                        >
+                            Servicio de Interés
+                        </label>
+                        <select
+                            class="w-full bg-[#0a0a0b] border border-white/10 rounded-2xl px-6 py-4 text-white outline-none focus:border-lavender/50 focus:bg-white/10 transition-all font-medium appearance-none cursor-pointer"
+                        >
+                            <option value="" class="bg-[#0a0a0b]"
+                                >Selecciona un servicio</option
+                            >
+                            <option value="consultancy" class="bg-[#0a0a0b]"
+                                >Consultoría Técnica</option
+                            >
+                            <option value="desktop" class="bg-[#0a0a0b]"
+                                >Desarrollo de Sistemas de Escritorio</option
+                            >
+                            <option value="web" class="bg-[#0a0a0b]"
+                                >Desarrollo Web</option
+                            >
+                            <option value="api" class="bg-[#0a0a0b]"
+                                >Desarrollo de APIs</option
+                            >
+                            <option value="odoo" class="bg-[#0a0a0b]"
+                                >Implementación Odoo ERP</option
+                            >
+                            <option value="other" class="bg-[#0a0a0b]"
+                                >Otro</option
+                            >
+                        </select>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-sm font-medium text-slate-400 ml-4"
+                        >Presupuesto Estimado (Opcional)</label
+                    >
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                        {
+                            ["< $1k", "$1k - $5k", "$5k - $10k", "$10k+"].map(
+                                (range) => (
+                                    <label class="relative flex items-center justify-center p-4 border border-white/5 rounded-2xl bg-white/5 cursor-pointer hover:bg-white/10 hover:border-lavender/30 transition-all group">
+                                        <input
+                                            type="radio"
+                                            name="budget"
+                                            value={range}
+                                            class="absolute opacity-0"
+                                        />
+                                        <span class="text-xs font-bold text-slate-300 group-hover:text-white">
+                                            {range}
+                                        </span>
+                                    </label>
+                                )
+                            )
+                        }
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label
+                        class="text-sm font-medium text-slate-400 ml-4 flex items-center gap-2"
+                    >
+                        <MessageSquare size={14} /> Mensaje
+                    </label>
+                    <textarea
+                        rows="5"
+                        placeholder="Cuéntame sobre tu proyecto..."
+                        class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white outline-none focus:border-lavender/50 focus:bg-white/10 transition-all resize-none font-medium"
+                        required></textarea>
+                </div>
+
+                <button
+                    type="submit"
+                    class="w-full bg-lavender text-zinc-950 font-bold py-5 rounded-2xl flex items-center justify-center gap-3 hover:bg-white hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-lavender/20 group"
+                >
+                    Enviar mensaje
+                    <Send
+                        size={20}
+                        className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
+                    />
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <Footer />
+</Layout>

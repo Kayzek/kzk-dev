@@ -1,0 +1,34 @@
+@import "tailwindcss";
+@import "@fontsource/geist-sans";
+
+@theme {
+    --color-background: #030712;
+    --color-lavender: #b4bcfe;
+    --color-emerald: #10b981;
+    --font-sans: "Geist Sans", sans-serif;
+}
+
+@layer utilities {
+    .glass-panel {
+        backdrop-filter: blur(16px) saturate(180%);
+        background: rgba(17, 24, 39, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .glow-lavender {
+        background-color: var(--color-lavender);
+        filter: blur(100px);
+        opacity: 0.2;
+    }
+
+    .glow-emerald {
+        background-color: var(--color-emerald);
+        filter: blur(100px);
+        opacity: 0.2;
+    }
+}
+
+body {
+    background-color: var(--color-background);
+    color: theme('color.slate.100');
+}

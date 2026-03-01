@@ -1,0 +1,44 @@
+---
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<footer
+    class="mt-32 max-w-7xl mx-auto px-6 py-12 border-t border-white/5 flex flex-col md:flex-row items-center justify-between text-sm text-slate-500 gap-8"
+>
+    <div class="flex flex-col md:items-start items-center gap-2">
+        <p class="font-bold text-slate-100 tracking-tight text-lg">kzk.</p>
+        <p>© {new Date().getFullYear()}. Copyright.</p>
+        <p
+            class="text-[10px] text-slate-600 mt-1 flex items-center gap-1.5 uppercase tracking-widest font-bold"
+        >
+            Hecho con <a
+                href="https://astro.build"
+                target="_blank"
+                class="hover:text-lavender transition-colors">Astro</a
+            > ❤️
+        </p>
+    </div>
+
+    <div
+        class="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 font-medium"
+    >
+        <a
+            href={`/${lang}/`}
+            class="text-slate-400 hover:text-lavender transition-all duration-300 hover:-translate-y-0.5 active:scale-95"
+            >{t("nav.services")}
+        </a>
+        <a
+            href={`/${lang}/about`}
+            class="text-slate-400 hover:text-lavender transition-all duration-300 hover:-translate-y-0.5 active:scale-95"
+            >{t("nav.portfolio")}
+        </a>
+        <a
+            href={`mailto:carloscll99@proton.me`}
+            class="text-slate-400 hover:text-lavender transition-all duration-300 hover:-translate-y-0.5 active:scale-95"
+            >{t("nav.contact")}
+        </a>
+    </div>
+</footer>
