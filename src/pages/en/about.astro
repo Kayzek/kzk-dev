@@ -121,11 +121,12 @@ const skills = [
                     Computer Science Engineer with a track record of leading the implementation and optimization of critical systems. Expert in the Software Development Life Cycle (SDLC) using Clean Architecture, SOLID, and Agile methodologies (Lean/XP). Specialist in Web and Desktop Development, highly complex ERP management, and advanced administration of Unix/Networking environments.
                 </div>
 
-                <form id="cv-form" class="glass-panel p-3 md:p-4 rounded-full flex items-center w-full max-w-lg shadow-2xl border-white/10 hover:border-lavender/30 transition-colors mx-auto">
-                    <input type="email" name="email" placeholder="you@email.com" required class="bg-transparent border-none outline-none px-6 py-2 text-base text-white placeholder:text-slate-500 flex-1 w-full" />
-                    <button type="submit" class="bg-lavender text-zinc-950 px-8 py-3 rounded-full text-base font-bold flex items-center gap-2 hover:bg-white transition-all active:scale-95 whitespace-nowrap">
-                        <Download size={18} /> Download CV
+                <form id="cv-form" class="flex flex-col items-center gap-4 mx-auto w-fit">
+                    <button type="submit" id="cv-btn" class="bg-lavender text-zinc-950 px-8 py-4 rounded-full text-lg font-bold flex items-center gap-3 hover:bg-white hover:scale-105 transition-all active:scale-95 shadow-xl shadow-lavender/20 disabled:opacity-50">
+                        <Download size={20} id="cv-icon" /> <span id="cv-text">Get my CV</span>
                     </button>
+                    <!-- Cloudflare Turnstile -->
+                    <div class="cf-turnstile" data-sitekey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY} data-theme="dark" data-compact="true"></div>
                 </form>
             </div>
         </div>
@@ -290,13 +291,62 @@ const skills = [
     <script>
         import { actions } from "astro:actions";
         const form = document.getElementById("cv-form") as HTMLFormElement;
+        const btn = document.getElementById("cv-btn") as HTMLButtonElement;
+        const btnText = document.getElementById("cv-text") as HTMLSpanElement;
+        const btnIcon = document.getElementById("cv-icon") as HTMLElement;
+
         form?.addEventListener("submit", async (e) => {
             e.preventDefault();
-            const formData = new FormData(form);
-            const email = formData.get("email")?.toString() || "";
-            const { data, error } = await actions.sendCV({ email });
-            if (error) { alert("Error: " + error.message); } 
-            else { alert(data?.message || "CV Sent!"); form.reset(); }
+            
+            btn.disabled = true;
+            btnText.innerText = "Verifying...";
+            if (btnIcon) btnIcon.style.display = "none";
+
+            try {
+                const formData = new FormData(form);
+                const { data, error } = await actions.verifyCaptcha(formData);
+
+                if (error || !data?.success) { 
+                    console.error("[CV Download] Captcha verification failed:", error || "Invalid success flag");
+                    window.dispatchEvent(new CustomEvent('notify', { 
+                        detail: { message: "Security error. Please complete the captcha correctly.", type: 'error' } 
+                    }));
+                    btn.disabled = false;
+                    btnText.innerText = "Get my CV";
+                    if (btnIcon) btnIcon.style.display = "block";
+                    return;
+                } 
+            } catch (err) {
+                console.error("[CV Download] Unexpected error during verification:", err);
+                window.dispatchEvent(new CustomEvent('notify', { 
+                    detail: { message: "An unexpected error occurred. Please try again.", type: 'error' } 
+                }));
+                btn.disabled = false;
+                btnText.innerText = "Get my CV";
+                if (btnIcon) btnIcon.style.display = "block";
+                return;
+            }
+
+            // Success: Trigger direct download
+            window.dispatchEvent(new CustomEvent('notify', { 
+                detail: { message: "Verification successful! Downloading CV...", type: 'success' } 
+            }));
+            
+            // Wait a bit for UX
+            setTimeout(() => {
+                const link = document.createElement('a');
+                link.href = '/cv/cv-en.pdf';
+                link.download = 'CV_Carlos_Calero_EN.pdf';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                btn.disabled = false;
+                btnText.innerText = "Get my CV";
+                if (btnIcon) btnIcon.style.display = "block";
+                form.reset();
+                (window as any).turnstile?.reset();
+            }, 1000);
         });
     </script>
 </Layout>

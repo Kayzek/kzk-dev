@@ -6,11 +6,12 @@ import { Globe, ChevronDown } from "lucide-react";
 const lang = getLangFromUrl(Astro.url);
 ---
 
-<div class="relative group">
+<div class="relative group" id="lang-picker">
     <button
-        class="flex items-center gap-2 px-3 py-1.5 glass-panel rounded-full text-sm font-medium text-slate-300 group-hover:text-lavender transition-all duration-300"
+        class="flex items-center gap-2 px-3 py-1.5 glass-panel rounded-full text-sm font-medium text-slate-300 group-hover:text-lavender transition-all duration-300 active:scale-95"
         aria-haspopup="true"
         aria-label="Change language"
+        id="lang-picker-button"
     >
         <Globe size={14} strokeWidth={1.5} />
         <span class="uppercase tracking-widest text-[10px] font-bold"
@@ -18,12 +19,12 @@ const lang = getLangFromUrl(Astro.url);
         </span>
         <ChevronDown
             size={12}
-            className="opacity-50 group-hover:rotate-180 group-hover:opacity-100 transition-all duration-300"
+            className="opacity-50 group-hover:rotate-180 group-hover:opacity-100 transition-all duration-300 transition-arrow"
         />
     </button>
 
     <div
-        class="absolute right-0 top-full w-36 pt-4 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 pointer-events-none group-hover:pointer-events-auto transition-all duration-300 z-[60]"
+        class="absolute right-0 top-full w-36 pt-4 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 pointer-events-none group-hover:pointer-events-auto transition-all duration-300 z-[60] lang-menu"
     >
         <div
             class="glass-panel bg-slate-900/95 rounded-2xl overflow-hidden shadow-2xl border-white/10"
@@ -54,3 +55,31 @@ const lang = getLangFromUrl(Astro.url);
         </div>
     </div>
 </div>
+
+<style>
+    #lang-picker.is-open .lang-menu {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+    #lang-picker.is-open .transition-arrow {
+        transform: rotate(180deg);
+        opacity: 1;
+    }
+</style>
+
+<script>
+    const picker = document.getElementById("lang-picker");
+    const btn = document.getElementById("lang-picker-button");
+
+    btn?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        picker?.classList.toggle("is-open");
+    });
+
+    document.addEventListener("click", (e) => {
+        if (!picker?.contains(e.target as Node)) {
+            picker?.classList.remove("is-open");
+        }
+    });
+</script>

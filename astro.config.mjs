@@ -6,6 +6,8 @@ import react from '@astrojs/react';
 
 import netlify from "@astrojs/netlify";
 
+import alpinejs from "@astrojs/alpinejs";
+
 // https://astro.build/config
 export default defineConfig({
   output: "static",
@@ -24,5 +26,5 @@ export default defineConfig({
     plugins: [tailwindcss()]
   },
 
-  integrations: [react()]
+  integrations: [react(), alpinejs()]
 });

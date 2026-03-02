@@ -25,7 +25,21 @@ import { Send, Mail, User, MessageSquare } from "lucide-react";
         <div
             class="glass-panel p-8 md:p-12 rounded-[2.5rem] border border-white/10 relative overflow-hidden"
         >
-            <form class="space-y-6 relative z-10">
+            <form
+                id="contact-form"
+                class="space-y-6 relative z-10"
+                data-netlify="true"
+                netlify-honeypot="bot-field"
+            >
+                <input type="hidden" name="form-name" value="contact" />
+                <p class="hidden">
+                    <label
+                        >No llenes este campo si eres humano: <input
+                            name="bot-field"
+                        />
+                    </label>
+                </p>
+
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div class="space-y-2">
                         <label
@@ -35,6 +49,7 @@ import { Send, Mail, User, MessageSquare } from "lucide-react";
                         </label>
                         <input
                             type="text"
+                            name="name"
                             placeholder="Tu nombre"
                             class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white outline-none focus:border-lavender/50 focus:bg-white/10 transition-all font-medium"
                             required
@@ -48,6 +63,7 @@ import { Send, Mail, User, MessageSquare } from "lucide-react";
                         </label>
                         <input
                             type="email"
+                            name="email"
                             placeholder="tu@email.com"
                             class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white outline-none focus:border-lavender/50 focus:bg-white/10 transition-all font-medium"
                             required
@@ -64,6 +80,7 @@ import { Send, Mail, User, MessageSquare } from "lucide-react";
                         </label>
                         <input
                             type="text"
+                            name="company"
                             placeholder="Nombre de tu empresa"
                             class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white outline-none focus:border-lavender/50 focus:bg-white/10 transition-all font-medium"
                         />
@@ -75,6 +92,7 @@ import { Send, Mail, User, MessageSquare } from "lucide-react";
                             Servicio de Interés
                         </label>
                         <select
+                            name="service"
                             class="w-full bg-[#0a0a0b] border border-white/10 rounded-2xl px-6 py-4 text-white outline-none focus:border-lavender/50 focus:bg-white/10 transition-all font-medium appearance-none cursor-pointer"
                         >
                             <option value="" class="bg-[#0a0a0b]"
@@ -134,19 +152,32 @@ import { Send, Mail, User, MessageSquare } from "lucide-react";
                         <MessageSquare size={14} /> Mensaje
                     </label>
                     <textarea
+                        name="message"
                         rows="5"
                         placeholder="Cuéntame sobre tu proyecto..."
                         class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white outline-none focus:border-lavender/50 focus:bg-white/10 transition-all resize-none font-medium"
                         required></textarea>
                 </div>
 
+                <!-- Cloudflare Turnstile -->
+                <div class="flex justify-center py-2">
+                    <div
+                        class="cf-turnstile"
+                        data-sitekey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY}
+                        data-theme="dark"
+                    >
+                    </div>
+                </div>
+
                 <button
                     type="submit"
-                    class="w-full bg-lavender text-zinc-950 font-bold py-5 rounded-2xl flex items-center justify-center gap-3 hover:bg-white hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-lavender/20 group"
+                    id="submit-btn"
+                    class="w-full bg-lavender text-zinc-950 font-bold py-5 rounded-2xl flex items-center justify-center gap-3 hover:bg-white hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-lavender/20 group disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                    Enviar mensaje
+                    <span id="btn-text">Enviar mensaje</span>
                     <Send
                         size={20}
+                        id="btn-icon"
                         className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
                     />
                 </button>
@@ -155,4 +186,80 @@ import { Send, Mail, User, MessageSquare } from "lucide-react";
     </main>
 
     <Footer />
+
+    <script>
+        import { actions } from "astro:actions";
+        const form = document.getElementById("contact-form") as HTMLFormElement;
+        const btn = document.getElementById("submit-btn") as HTMLButtonElement;
+        const btnText = document.getElementById("btn-text") as HTMLSpanElement;
+        const btnIcon = document.getElementById("btn-icon") as HTMLElement;
+
+        form?.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            // Estado de carga
+            btn.disabled = true;
+            btnText.innerText = "Verificando...";
+            btnIcon.style.display = "none";
+
+            const formData = new FormData(form);
+
+            // 1. Verificar Turnstile localmente via Action
+            const { data: verifyData, error: verifyError } =
+                await actions.sendMessage(formData);
+
+            if (verifyError) {
+                window.dispatchEvent(
+                    new CustomEvent("notify", {
+                        detail: { message: verifyError.message, type: "error" },
+                    })
+                );
+                btn.disabled = false;
+                btnText.innerText = "Enviar mensaje";
+                btnIcon.style.display = "block";
+                return;
+            }
+
+            // 2. Si la verificación fue exitosa, enviar a Netlify
+            btnText.innerText = "Enviando...";
+            try {
+                const res = await fetch("/", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded",
+                    },
+                    body: new URLSearchParams(formData as any).toString(),
+                });
+
+                if (res.ok) {
+                    window.dispatchEvent(
+                        new CustomEvent("notify", {
+                            detail: {
+                                message: "¡Mensaje enviado con éxito!",
+                                type: "success",
+                            },
+                        })
+                    );
+                    form.reset();
+                    // Reiniciar Turnstile si es necesario
+                    (window as any).turnstile?.reset();
+                } else {
+                    throw new Error("Error en el servidor de Netlify");
+                }
+            } catch (err) {
+                window.dispatchEvent(
+                    new CustomEvent("notify", {
+                        detail: {
+                            message: "Hubo un error al enviar el mensaje.",
+                            type: "error",
+                        },
+                    })
+                );
+            } finally {
+                btn.disabled = false;
+                btnText.innerText = "Enviar mensaje";
+                btnIcon.style.display = "block";
+            }
+        });
+    </script>
 </Layout>

@@ -9,13 +9,16 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/alpinejs": "^0.4.9",
     "@astrojs/netlify": "^6.6.4",
     "@astrojs/node": "^9.5.4",
     "@astrojs/react": "^4.4.2",
     "@fontsource/geist-sans": "^5.2.5",
     "@tailwindcss/vite": "^4.2.1",
+    "@types/alpinejs": "^3.13.11",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
+    "alpinejs": "^3.15.8",
     "astro": "^5.17.1",
     "framer-motion": "^12.34.3",
     "lucide-react": "^0.575.0",
