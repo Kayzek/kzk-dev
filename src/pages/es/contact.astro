@@ -27,6 +27,7 @@ import { Send, Mail, User, MessageSquare } from "lucide-react";
         >
             <form
                 id="contact-form"
+                name="contact"
                 class="space-y-6 relative z-10"
                 data-netlify="true"
                 netlify-honeypot="bot-field"
@@ -128,14 +129,14 @@ import { Send, Mail, User, MessageSquare } from "lucide-react";
                         {
                             ["< $1k", "$1k - $5k", "$5k - $10k", "$10k+"].map(
                                 (range) => (
-                                    <label class="relative flex items-center justify-center p-4 border border-white/5 rounded-2xl bg-white/5 cursor-pointer hover:bg-white/10 hover:border-lavender/30 transition-all group">
+                                    <label class="relative flex items-center justify-center p-4 border border-white/5 rounded-2xl bg-white/5 cursor-pointer hover:bg-white/10 hover:border-lavender/30 transition-all group has-[:checked]:bg-lavender/20 has-[:checked]:border-lavender/50 has-[:checked]:ring-1 has-[:checked]:ring-lavender/30">
                                         <input
                                             type="radio"
                                             name="budget"
                                             value={range}
                                             class="absolute opacity-0"
                                         />
-                                        <span class="text-xs font-bold text-slate-300 group-hover:text-white">
+                                        <span class="text-xs font-bold text-slate-300 group-hover:text-white group-has-[:checked]:text-white">
                                             {range}
                                         </span>
                                     </label>
@@ -223,7 +224,7 @@ import { Send, Mail, User, MessageSquare } from "lucide-react";
             // 2. Si la verificación fue exitosa, enviar a Netlify
             btnText.innerText = "Enviando...";
             try {
-                const res = await fetch("/", {
+                const res = await fetch(window.location.pathname, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/x-www-form-urlencoded",
