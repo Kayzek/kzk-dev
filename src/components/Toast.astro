@@ -24,7 +24,7 @@ import { CheckCircle2, AlertCircle, X } from "lucide-react";
             }, 50);
         }
     }"
-    x-on:notify.window="push($event.detail)"
+    {...{ "x-on:notify.window": "push($event.detail)" } as Record<string, any>}
 >
     <!-- Notification Card -->
     <div
@@ -55,12 +55,12 @@ import { CheckCircle2, AlertCircle, X } from "lucide-react";
             </div>
 
             <div class="flex-1 pt-1 text-left">
-                <p class="text-sm font-bold text-white mb-1">
+                <p class="text-lg font-bold text-white mb-1">
                     <span x-show="type === 'success'">¡Hecho!</span>
                     <span x-show="type === 'error'">Error</span>
                 </p>
                 <p
-                    class="text-xs text-slate-400 leading-relaxed"
+                    class="text-base text-slate-300 leading-relaxed"
                     x-text="message"
                 >
                 </p>

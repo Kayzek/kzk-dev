@@ -51,10 +51,7 @@ export const server = {
         input: z.object({
             name: z.string().min(2),
             email: z.string().email(),
-            company: z.string().optional(),
-            service: z.string().optional(),
-            budget: z.string().optional(),
-            message: z.string().min(10),
+            message: z.string().min(4),
             'cf-turnstile-response': z.string(),
         }),
         handler: async (input) => {
